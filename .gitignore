@@ -1,0 +1,11 @@
+books/
+config/
+corpus/
+*.png
+data_full/
+output/
+products/
+cache/
+_packs/
+reports/
+perf/
