@@ -11,5 +11,8 @@ glyph_borrow: [glyphlib-wyg-v1]
 gates:
   A: {status: "未到"}
   B: {status: "未到"}
-waiting_on: []
+waiting_on:
+  - 借库首跑与字形快审（本书不跑 pipeline，等用户通知）
+  - layout_slots、page_map、corpus 钉号
+  - COS 书影压缩上传（对外上传，等用户点头）
 approvals: 用户 2026-12-04：二十四史全部开书，做到体检为止；建仓、书仓内开书操作已授权。COS 书影上传、上站、中心库正式推送范围见 经验/决定记录.md。
