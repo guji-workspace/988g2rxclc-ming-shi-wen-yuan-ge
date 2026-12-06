@@ -4,7 +4,7 @@ title: 明史（欽定四庫全書·文淵閣本）
 ws_repo: guji-workspace/988g2rxclc-ming-shi-wen-yuan-ge
 goal: 体检            # 用户 2026-12-04 定：二十四史除汉书外全部开书，只做到体检（1e），不跑识别、落字、上站
 pilot_vols: [01,03,26,60]        # 先行册，待体检后与用户定
-vols: {planned: 94, registered: 4}
+vols: {total: 94, registered: "01,03,26,60", pilot: "01,03,26,60", pages: 5068}   # 页数为 Commons 页；registered＝先行册已登记 R2
 reference: {source: "殆知阁 daizhige 0297-0302.jsonl，只取书目「明史」"}
 pins: {cv: null, groups: null, code: null}
 glyph_borrow: [glyphlib-wyg-v1]
