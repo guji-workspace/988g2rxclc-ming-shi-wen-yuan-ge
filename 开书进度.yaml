@@ -4,19 +4,19 @@ title: 明史（欽定四庫全書·文淵閣本）
 ws_repo: guji-workspace/988g2rxclc-ming-shi-wen-yuan-ge
 goal: 先行册到 1f 借库首跑（沙箱）   # 用户 12-04 定做到体检；12-07 定后二十史「尽量推进开书」，账号 B 按任务书在沙箱跑 1f，不入库
 pilot_vols: ["01","03","26","60"]        # 先行册：目录/御制、本纪、表、列传各一（WYG 12-04 暂定，待用户确认）
-vols: {total: 94, registered: "01,03,26,60", pilot: "01,03,26,60", pages: 5068}   # 页数为 Commons 页；registered＝先行册页表已登记 R2
+vols: {total: 94, registered: "01-94", pilot: "01,03,26,60", pages: 5068}   # 页数为 Commons 页；registered＝页表已登记 R2（12-07 全书登记）
 reference: {source: "殆知阁 daizhige 0297-0302.jsonl，只取书目「明史」", file: corpus/ming_wyg_daizhige.txt, line_is_column: true}
 pins: {cv: "0.10.31", groups: "wenyuange@7", corpus: null, code: null}
 glyph_borrow: [glyphlib-wyg-v1]
 gates:
   A: {status: "未到"}
   B: {status: "未到"}
-approvals: 用户 2026-12-04：二十四史全部开书，做到体检为止；建仓、书仓内开书操作已授权。12-07：后二十史尽量推进开书（前四史不碰）；书仓 PR 直接合并不用问。推中心库、R2 登记、COS 上传、产物上传、标 main 都未授权。
+approvals: 用户 2026-12-04：二十四史全部开书，做到体检为止；建仓、书仓内开书操作已授权。12-07：后二十史尽量推进开书（前四史不碰）；书仓 PR 直接合并不用问。12-07 用户同意推中心库、登记 R2、传 COS（账号 B 已做，见 steps）；产物上传、快审入库、标 main 仍未做。
 # 12-07 账号 B 用只读令牌实查中心库（rev 2192261）后补；以实查为准
 steps:
   1a: {book_index: {status: done, note: "体检单已列 Commons 册 0297–0302"}}
-  1b: {ws_repo: {status: done}, db_init: {status: done, note: "中心库有工作区 988g2rxclc：workspace.yaml、config/book_defaults.yaml、books/01,03,26,60.yaml、corpus/（整理本＋page_pins.jsonl）；借库 glyphlib-wyg-v1 可拉"}, jobs_registry: {status: pending}}
-  1c: {commons_sha1: {status: done, on: 2026-12-04}, vol_split: {status: done, file: tools/vols_plan.json}, source_register: {status: done, note: "先行 4 册页表 r001 已登记，guji start source pull 可直接取图（01 242 页、03 221、26 244、60 211）；其余 90 册未登记"}, scan_defect: {status: found, note: "0300 djvu 749 上开重复了下开（册 60 第 37–38 页＝第 39–40 页，同为葉十五），749a 一开原图缺；整理本有这一开的字。要看别的扫描本或声明缺页，待用户定"}, cos_tier: {status: pending, note: "对外上传，等用户点头"}}
+  1b: {ws_repo: {status: done}, db_init: {status: done, note: "中心库有工作区 988g2rxclc：workspace.yaml、config/book_defaults.yaml、books/01,03,26,60.yaml、corpus/（整理本＋page_pins.jsonl）；借库 glyphlib-wyg-v1 可拉"}, jobs_registry: {status: pending}, books_yaml: {status: done, on: 2026-12-07, note: "其余 90 册册 yaml 已建并推中心库（rev 2194518）：最小字段＋整理本＋页钉位；page_kinds 为草稿（参校本无文字页→table、目录页→roster），未看图核；未写 corpus 钉号"}}
+  1c: {commons_sha1: {status: done, on: 2026-12-04}, vol_split: {status: done, file: tools/vols_plan.json}, source_register: {status: done, on: 2026-12-07, note: "全书 94 册页表已登记 R2；重新取件 sha1 全对，重算页钉位与 12-04 逐条相同。0297 的 01–14 册原先每册末尾误收 0297 末叶（封底照片，djvu 789），12-07 修 tools/reg_vols_wyg.py 后重发（01–03、05–14 为 r002，04 为 r003；01 241 页、03 220 页）；26 误多发 r002（逐页与 r001 相同）"}, pagemeta: {status: done, on: 2026-12-07}, scan_defect: {status: found, note: "0300 djvu 749 上开重复了下开（册 60 第 37–38 页＝第 39–40 页，同为葉十五），749a 一开原图缺；整理本有这一开的字。要看别的扫描本或声明缺页，待用户定"}, cos_tier: {status: done, on: 2026-12-07, note: "全书国内书影 1-bit WebP 宽 1600 已传 COS 并 cos-check；表页多的册抽查墨迹 IoU 0.87–0.90、摆位 ≥0.98，按常见坑放宽到 0.83 复核过"}}
   1d: {reference: {status: done}, page_pins: {status: done, note: "全书 18772 条半叶钉；先行 4 册册 yaml 已挂 align_ref.page_pins"}, layout_slots: {status: pending}, corpus_pins: {status: pending, note: "册 yaml 未写 corpus 钉号"}}
   1e: {layout: {status: done, file: layout_profile.yaml}, page_kinds: {status: partial, note: "01 roster 8-241；26 table 4-139、145-244；表页未看图核、未写 table_cols；册 60 第 37–38 页（重页）未声明"}, checkup: {status: done, file: 经验/实验记录/2026-12-04-开书体检单.md, target_pending_rate: "0.3%（用户 12-04）"}}
   1f: {borrow_run: {status: done_sandbox, on: 2026-12-07, note: "见下 pilot_run；沙箱，不入库"}, seg_check: {status: done_sandbox}, glyph_review: {status: pending}, book_text_entry: {status: pending}}
@@ -27,10 +27,8 @@ pilot_run:   # 2026-12-07 沙箱整册首跑（guji_default 全步到 decide_gat
   "60": {pages: 211, cells: 33141, admit: "97.67%", admit_ex_dup: "98.54%（除去重页 37–38）", pending: 772, low_pages: "p37–38 重页对位不成立、p98 卷首印章", seg_check: "需钉子 106 列、看图 13 列、cv丢笔 4 列"}
   exit: "第一步出口（整册 ≥90%、正文页 ≥95%）：01、03、60 过；26 表页未处理"
 dashboard:
-  stage: "1f 借库首跑（沙箱）已做；等用户定先行册、是否入库、重页怎么处理"
-  next: "用户点头后：db push 先行册配置、出快审页（1f 第 2–5 步）、表页 table_cols、目录页 ref_gap 查因"
+  stage: "1c 全书登记＋书影已完；1f 借库首跑（沙箱）已做；等用户定先行册、重页怎么处理"
+  next: "出快审页（1f 第 2–5 步）、表页看图核与 table_cols、目录页 ref_gap 查因、corpus 钉号"
   block:
-    - "推中心库／产物上传／快审入库：未授权（12-07）"
-    - "COS 书影上传：对外发布，未授权"
+    - "产物上传、快审入库：还没做"
     - "0300 djvu 749 缺一开原图（重页），要用户定"
-    - "workspace.yaml 里 glyph_lib.auto_backfill 仍是 true（中心库同），口径是关；本次跑用 GUJI_AUTO_BACKFILL=0，改文件要连中心库一起推，等授权"

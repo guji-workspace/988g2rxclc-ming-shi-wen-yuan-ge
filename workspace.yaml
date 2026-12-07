@@ -2,7 +2,7 @@
 id: 988g2rxclc
 # 字形库：文渊阁整套共用一个 group（用户 11-26 定）；借文渊阁组库 glyphlib-wyg-v1（借法按 GM2：不写 pin、不写 scope）。
 glyph_lib:
-  auto_backfill: true
+  auto_backfill: false      # 口径（用户 12-04）：首轮人审后再开
   text_check: report
   borrow:
     - {from: glyphlib-wyg-v1}

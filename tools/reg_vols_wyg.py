@@ -46,7 +46,9 @@ for p in plan:
         else:
             rec['r2'] = rec_of[name]['r2']
     rows = [dict(r, vol=vol) for r in rows_of[name] if lo <= r['ia_leaf'] <= hi]
-    nleaf = max(S_ for S_ in [r['ia_leaf'] for r in rows_of[name]] + [0])
+    # 用源件真实页数，不用拆页表里最大的叶号：拆页表不收的末叶（封底照片等）不在 skip 里会被整页收进每一册（明史 0297 末叶 789，12-07 修）
+    import subprocess
+    nleaf = int(subprocess.run(['djvused', '-e', 'n', str(SRC / 'djvu' / f'{name}.djvu')], capture_output=True, text=True, check=True).stdout)
     skip = set(range(1, max(nleaf, hi) + 1)) - set(range(lo, hi + 1))
     pages, blobs = S.build_from_zip(zip_of(name), splits=C._load_splits(rows, vol), skip=skip)
     print(f'册{vol}: Commons {name} djvu {lo}–{hi}（{hi - lo + 1} 页）→ {len(pages)} 个半叶页，{sum(len(x) for x in blobs.values()) / 1e6:.1f} MB', flush=True)
